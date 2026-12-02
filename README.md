@@ -62,7 +62,7 @@ flowchart LR
         direction TB
         GIS["Leaflet + Supercluster Canvas"]:::core
         API["REST API Route Handlers"]:::core
-        DB[("JSON Store (db.json & seeds)")]:::store
+        DB[("Upstash Redis / JSON Store")]:::store
         GIS <--> API
         API <--> DB
     end
@@ -150,7 +150,7 @@ flowchart LR
 | **Motion Engine** | Framer Motion 14 | Animasi *scroll-driven*, *parallax*, dan *tactile hover* |
 | **GIS & Mapping** | Leaflet 1.9 + Supercluster | Peta interaktif OpenStreetMap bebas watermark |
 | **Icons & Typography** | Lucide React + PP Right Grotesk | Tipografi berkarakter editorial jurnalistik |
-| **Storage & API** | Next.js Route Handlers + JSON (`data/db.json`) | Prototipe penyimpanan berkas JSON & RESTful Endpoints (`/api/*`); seluruh data titik panas, posko, AQI, dan konsesi bersifat simulasi |
+| **Storage & API** | Upstash Redis (`@upstash/redis`) + JSON fallback & Next.js Route Handlers | Persisten di Vercel Storage (otomatis fallback ke `data/db.json` saat lokal); seluruh data awal bersifat simulasi |
 
 ---
 

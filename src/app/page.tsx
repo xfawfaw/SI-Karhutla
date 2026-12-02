@@ -13,12 +13,16 @@ import {
   getCorporateConcessions,
 } from '@/lib/db';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
   const hotspots = getHotspots();
-  const shelters = getAllShelters();
-  const evacuees = getAllEvacuees();
-  const aqiStations = getAirQualityStations();
-  const corporateConcessions = getCorporateConcessions();
+  const [shelters, evacuees, aqiStations, corporateConcessions] = await Promise.all([
+    getAllShelters(),
+    getAllEvacuees(),
+    getAirQualityStations(),
+    getCorporateConcessions(),
+  ]);
 
   const totalOccupants = shelters.reduce((acc, s) => acc + s.current_occupants, 0);
   const totalCapacity = shelters.reduce((acc, s) => acc + s.capacity, 0);

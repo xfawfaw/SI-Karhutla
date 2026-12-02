@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const isValid = verifySharedPassword(password);
+    const isValid = await verifySharedPassword(password);
     if (!isValid) {
       return NextResponse.json(
         { success: false, error: 'Password akses petugas tidak sesuai' },

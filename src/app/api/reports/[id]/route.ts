@@ -6,6 +6,13 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    if (req.cookies.get('si_karhutla_officer')?.value !== 'authenticated') {
+      return NextResponse.json(
+        { success: false, error: 'Akses ditolak: login petugas diperlukan' },
+        { status: 401 }
+      );
+    }
+
     const { id } = await params;
     const reportId = parseInt(id, 10);
     const body = await req.json();
@@ -17,7 +24,7 @@ export async function PATCH(
       );
     }
 
-    const updated = updateReportStatus(reportId, body.status, {
+    const updated = await updateReportStatus(reportId, body.status, {
       matched_shelter_id: body.matched_shelter_id ? Number(body.matched_shelter_id) : undefined,
       officer_notes: body.officer_notes,
     });

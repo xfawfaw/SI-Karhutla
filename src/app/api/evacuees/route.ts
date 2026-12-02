@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
     const q = searchParams.get('q') || '';
     const shelterId = searchParams.get('shelterId') ? parseInt(searchParams.get('shelterId')!, 10) : undefined;
 
-    const evacuees = searchEvacuees(q, shelterId);
+    const evacuees = await searchEvacuees(q, shelterId);
     return NextResponse.json({
       success: true,
       total: evacuees.length,
@@ -23,6 +23,13 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    if (req.cookies.get('si_karhutla_officer')?.value !== 'authenticated') {
+      return NextResponse.json(
+        { success: false, error: 'Akses ditolak: login petugas diperlukan' },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
 
     if (!body.full_name || !body.shelter_id || !body.origin_village) {
@@ -32,7 +39,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const newEvacuee = addEvacuee({
+    const newEvacuee = await addEvacuee({
       shelter_id: Number(body.shelter_id),
       full_name: body.full_name,
       age: Number(body.age) || 0,

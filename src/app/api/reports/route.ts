@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
     const ticket = searchParams.get('ticket') || undefined;
 
     if (ticket) {
-      const report = getReportByTicket(ticket);
+      const report = await getReportByTicket(ticket);
       if (!report) {
         return NextResponse.json(
           { success: false, error: 'Tiket pelaporan tidak ditemukan' },
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: true, data: report });
     }
 
-    const reports = getAllReports(status);
+    const reports = await getAllReports(status);
     return NextResponse.json({
       success: true,
       total: reports.length,
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const report = createMissingReport({
+    const report = await createMissingReport({
       reporter_name: body.reporter_name,
       reporter_phone: body.reporter_phone,
       victim_name: body.victim_name,

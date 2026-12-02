@@ -3,7 +3,7 @@ import { getCorporateConcessions } from '@/lib/db';
 
 export async function GET() {
   try {
-    const data = getCorporateConcessions();
+    const data = await getCorporateConcessions();
     return NextResponse.json({
       success: true,
       total: data.length,

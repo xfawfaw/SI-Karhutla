@@ -3,7 +3,7 @@ import { getAirQualityStations } from '@/lib/db';
 
 export async function GET() {
   try {
-    const data = getAirQualityStations();
+    const data = await getAirQualityStations();
     return NextResponse.json({
       success: true,
       total: data.length,

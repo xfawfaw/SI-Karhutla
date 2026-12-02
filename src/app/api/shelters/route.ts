@@ -3,7 +3,7 @@ import { getAllShelters } from '@/lib/db';
 
 export async function GET() {
   try {
-    const shelters = getAllShelters();
+    const shelters = await getAllShelters();
     return NextResponse.json({
       success: true,
       total: shelters.length,
